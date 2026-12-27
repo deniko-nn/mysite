@@ -1,6 +1,7 @@
 'use client';
 
 import { lazy, Suspense } from 'react';
+import Still from './Still';
 import relief from './stills/relief.webp';
 import { useArt } from './useArt';
 
@@ -24,7 +25,7 @@ export default function Backdrop() {
             />
           </Suspense>
         )}
-        {art === 'still' && <img src={relief.src} alt="" />}
+        {art === 'still' && <Still image={relief} />}
       </div>
     </div>
   );

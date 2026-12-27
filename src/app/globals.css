@@ -159,11 +159,18 @@ main {
     height: 100lvh;
     animation: appear 1s;
   }
+}
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+/* Снимок фона проявляется, только когда загрузился целиком */
+.still {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s;
+
+  &.ready {
+    opacity: 1;
   }
 }
 
@@ -201,9 +208,15 @@ main {
   margin-inline: var(--edge);
   padding: clamp(20px, 5vw, 76px);
   border: clamp(10px, 1.6vw, 24px) solid var(--neon);
-  border-right-width: clamp(30px, 10vw, 148px);
+  border-right-width: clamp(26px, 14vw - 40px, 148px);
   border-radius: 0 clamp(72px, 20vw, 300px) clamp(72px, 20vw, 300px) 0;
   background: var(--bg);
+
+  @media (max-width: 699px) {
+    .field :is(input, textarea) {
+      padding-inline: 14px;
+    }
+  }
 }
 
 .lead {
@@ -722,7 +735,7 @@ main {
     flex-direction: column;
     justify-content: space-between;
     --height: clamp(16.5rem, 30vw, 25rem);
-    --rim: clamp(24px, 10vw, 148px);
+    --rim: clamp(26px, 14vw - 40px, 148px);
     --curve: 0px;
 
     height: var(--height);
@@ -773,12 +786,17 @@ main {
     }
   }
 
+  /* На телефоне цифра стоит в одной строке с заголовком: вместе они должны войти и в 320 px */
   @media (max-width: 699px) {
+    h3 {
+      font-size: clamp(1.6rem, 8vw, 2rem);
+    }
+
     b {
       top: 0.3em;
       right: calc(var(--rim) + 0.2em);
       bottom: auto;
-      font-size: 5.5rem;
+      font-size: clamp(3.5rem, 21vw - 0.75rem, 5.5rem);
     }
   }
 
@@ -1449,19 +1467,8 @@ main {
   mask-image: linear-gradient(90deg, transparent, #000 55%), linear-gradient(#000 78%, transparent);
   mask-composite: intersect;
 
-  > * {
+  > :not(.still) {
     animation: appear 1s;
-  }
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* Картинка проявляется, только когда загрузилась целиком */
-  img:not(.ready) {
-    animation-play-state: paused;
   }
 
   /* Под текстом фон не светлее #5A3DFF, поэтому белые буквы читаются поверх любого кадра */
@@ -1870,8 +1877,7 @@ main {
     height: 260% !important;
   }
 
-  img {
-    object-fit: cover;
+  .still {
     object-position: 70% 100%;
   }
 }

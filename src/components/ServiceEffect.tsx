@@ -2,6 +2,7 @@
 
 import { lazy, Suspense } from 'react';
 import type { StaticImageData } from 'next/image';
+import Still from './Still';
 import code from './stills/sayty-na-kode.webp';
 import builder from './stills/sayty-na-konstruktorah.webp';
 import seo from './stills/seo-prodvizhenie.webp';
@@ -86,15 +87,7 @@ export default function ServiceEffect({ slug }: { slug: string }) {
   return (
     <div className="service-hero__art" aria-hidden="true">
       {art === 'live' && <Suspense>{effects[slug]}</Suspense>}
-      {art === 'still' && (
-        <img
-          src={stills[slug].src}
-          width={720}
-          height={750}
-          alt=""
-          onLoad={event => event.currentTarget.classList.add('ready')}
-        />
-      )}
+      {art === 'still' && <Still image={stills[slug]} />}
     </div>
   );
 }

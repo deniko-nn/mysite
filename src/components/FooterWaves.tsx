@@ -1,6 +1,7 @@
 'use client';
 
 import { lazy, Suspense, useEffect, useState } from 'react';
+import Still from './Still';
 import waves from './stills/waves.webp';
 import { useArt } from './useArt';
 
@@ -48,7 +49,7 @@ export default function FooterWaves() {
           />
         </Suspense>
       )}
-      {seen && art === 'still' && <img src={waves.src} alt="" />}
+      {seen && art === 'still' && <Still image={waves} />}
     </div>
   );
 }
