@@ -40,13 +40,8 @@ export default function SearchHero() {
       {art === 'live' && (
         <div className="hero__art" aria-hidden="true">
           <Suspense>
-            {/* На телефоне луч идёт у края, мимо текста, и рисуется легче, чтобы не тратить батарею */}
-            <LaserFlow
-              surfaceRef={panel}
-              color="#5A3DFF"
-              {...(innerWidth < 700 ? { beamPosition: 0.875, dpr: 1 } : { beamPosition: 0.8 })}
-              intro={false}
-            />
+            {/* На телефоне луч идёт у края, мимо текста. dpr={1}: на плотном экране разницы не видно, а точек вдвое меньше */}
+            <LaserFlow surfaceRef={panel} color="#5A3DFF" beamPosition={innerWidth < 700 ? 0.875 : 0.8} dpr={1} />
           </Suspense>
         </div>
       )}

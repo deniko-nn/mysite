@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 import './Lightfall.css';
+import { tooSoon } from './tooSoon';
 
 const MAX_COLORS = 8;
 const BLOOM_LEVELS = 4;
@@ -658,6 +659,10 @@ const Lightfall = ({
 
     const frame = (now: number) => {
       raf = 0;
+      if (tooSoon(now, last)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       if (!visible || document.hidden) return;
       const s = settingsRef.current;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;

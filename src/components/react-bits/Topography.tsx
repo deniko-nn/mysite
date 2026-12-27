@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './Topography.css';
+import { tooSoon } from './tooSoon';
 
 const FOV = 0.32;
 const ORBIT = 9;
@@ -1416,6 +1417,10 @@ const Topography = ({
 
     const frame = (now: number) => {
       raf = 0;
+      if (tooSoon(now, last)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       if (!visible || document.hidden) return;
       if (!ready) {
         if (gl.isContextLost()) return;
@@ -1610,10 +1615,14 @@ const Topography = ({
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
-    const intersection = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
-      if (visible) wake();
-    });
+    // Отступ нужен из-за первого экрана: рельеф лишь касается его нижнего края, но браузер считает это пересечением
+    const intersection = new IntersectionObserver(
+      entries => {
+        visible = entries.some(entry => entry.isIntersecting);
+        if (visible) wake();
+      },
+      { rootMargin: '-1px' }
+    );
     intersection.observe(container);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });

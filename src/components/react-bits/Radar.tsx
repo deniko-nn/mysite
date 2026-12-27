@@ -3,6 +3,7 @@
 import { useEffect, useRef, type HTMLAttributes } from 'react';
 
 import './Radar.css';
+import { tooSoon } from './tooSoon';
 
 export type RadarMode = 'sweep' | 'pulse';
 
@@ -874,6 +875,10 @@ export default function Radar({
 
     const frame = (now: number) => {
       raf = 0;
+      if (tooSoon(now, last)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       if (!visible || document.hidden) return;
       const s = settingsRef.current;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
