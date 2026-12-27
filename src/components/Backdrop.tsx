@@ -16,7 +16,7 @@ export default function Backdrop() {
       <div>
         {art === 'live' && (
           <Suspense>
-            {/* Свечения нет: при opacity 15% его не видно, а видеокарте оно стоит четверти кадра */}
+            {/* Свечения нет: при opacity 21% его не видно, а видеокарте оно стоит четверти кадра */}
             <Topography color="#5A3DFF" glow={0} depthOfField={0} speed={0.15} intro={false} dpr={1} />
           </Suspense>
         )}
