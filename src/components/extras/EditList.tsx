@@ -16,7 +16,7 @@ const edits = [
 
 export default function EditList() {
   return (
-    <section className="wrap block split">
+    <section className="block bench split">
       <div>
         <h2>{typo('Отметьте, что нужно поправить')}</h2>
         <p>{typo('Список подставится в заявку, его можно будет дополнить своими словами.')}</p>

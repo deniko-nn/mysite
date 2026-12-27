@@ -10,12 +10,14 @@ const hasGpu = () => {
   return !/swiftshader|llvmpipe|software|basic render/i.test(name);
 };
 
+let gpu: boolean | undefined;
+
 export function useArt() {
   const [art, setArt] = useState<'live' | 'still'>();
 
   useEffect(() => {
     // Ждём первую отрисовку, чтобы не задержать заголовок
-    const timer = setTimeout(() => setArt(hasGpu() ? 'live' : 'still'), 400);
+    const timer = setTimeout(() => setArt((gpu ??= hasGpu()) ? 'live' : 'still'), 400);
     return () => clearTimeout(timer);
   }, []);
 

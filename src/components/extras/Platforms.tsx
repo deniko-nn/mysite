@@ -9,7 +9,7 @@ const platforms = [
 
 export default function Platforms() {
   return (
-    <section className="wrap block">
+    <section className="block bench">
       <h2>{typo('Какой конструктор выбрать')}</h2>
       <table className="table">
         <thead>
