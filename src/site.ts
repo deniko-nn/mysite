@@ -8,6 +8,10 @@ export const site = {
   // На этот номер открывается WhatsApp с готовым текстом заявки
   phone: '+7 (705) 757-91-90',
   telegram: 'https://t.me/denvorko',
+  // Обработчик заявок в Cloudflare, его код лежит в worker/telegram.mjs
+  leadUrl: 'https://denvorko-zayavki.astanavden.workers.dev',
+  // Кто отвечает за данные посетителей. Для политики и согласия закон требует ФИО или название ИП и ИИН (БИН)
+  owner: 'Denvorko',
   // Коды подтверждения из Google Search Console и Яндекс Вебмастера
   googleVerification: '',
   yandexVerification: ''

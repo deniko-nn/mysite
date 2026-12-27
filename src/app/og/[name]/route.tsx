@@ -10,6 +10,8 @@ const titles: Record<string, string> = {
   'home.png': 'Разработка сайтов, которые находят в поиске',
   'uslugi.png': 'Сайты, SEO, реклама и правки',
   'kontakty.png': 'Расскажите, что нужно сделать',
+  'politika-konfidentsialnosti.png': 'Политика конфиден\u00adциальности',
+  'soglasie-na-obrabotku-dannyh.png': 'Согласие на обработку данных',
   ...Object.fromEntries(services.map(({ slug, h1 }) => [`${slug}.png`, h1]))
 };
 

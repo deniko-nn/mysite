@@ -1,0 +1,13 @@
+{
+  // Настройки обработчика заявок в Cloudflare. После правок в telegram.mjs: npx wrangler deploy -c worker/wrangler.jsonc
+  "name": "denvorko-zayavki",
+  "main": "telegram.mjs",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": true,
+  "preview_urls": false,
+  // CHAT_ID вписан на сайте Cloudflare, без этой строки выкладка его сотрёт
+  "keep_vars": true,
+  // Записываются только ошибки Telegram, без сведений о посетителях
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "20261227", "simple": { "limit": 10, "period": 60 } }]
+}

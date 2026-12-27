@@ -1,7 +1,7 @@
 // Принимает заявку с сайта и пересылает её владельцу в Telegram.
 // Токен бота лежит в секретах Cloudflare: из кода сайта его мог бы забрать любой посетитель.
-// shortcut: защиты от спама нет, если спам пойдёт, добавить Cloudflare Turnstile
-const headers = { 'Access-Control-Allow-Origin': '*' };
+// shortcut: от спама только предел в 10 заявок в минуту, если спам пойдёт, добавить Cloudflare Turnstile
+const reply = status => new Response(null, { status, headers: { 'Access-Control-Allow-Origin': '*' } });
 
 // Адрес, открытый в браузере, подсказывает следующий шаг настройки
 const nextStep = async ({ BOT_TOKEN, CHAT_ID }) => {
@@ -18,8 +18,12 @@ export default {
   async fetch(request, env) {
     if (request.method !== 'POST') return new Response(await nextStep(env));
 
+    if (Number(request.headers.get('Content-Length')) > 20_000) return reply(413);
+    // Предел общий для всех, поэтому адреса посетителей обработчику не нужны
+    if (env.LIMIT && !(await env.LIMIT.limit({ key: 'all' })).success) return reply(429);
+
     const text = (await request.text()).trim();
-    if (!text) return new Response(null, { status: 400, headers });
+    if (!text) return reply(400);
 
     const answer = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
       method: 'POST',
@@ -32,6 +36,6 @@ export default {
       })
     });
     if (!answer.ok) console.error(answer.status, await answer.text());
-    return new Response(null, { status: answer.ok ? 204 : 502, headers });
+    return reply(answer.ok ? 204 : 502);
   }
 };
