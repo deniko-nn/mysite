@@ -16,14 +16,8 @@ export default function Backdrop() {
       <div>
         {art === 'live' && (
           <Suspense>
-            <Topography
-              color="#5A3DFF"
-              glow={0.3}
-              depthOfField={0}
-              speed={0.15}
-              intro={false}
-              dpr={Math.min(window.devicePixelRatio, 1.5)}
-            />
+            {/* Свечения нет: при opacity 15% его не видно, а видеокарте оно стоит четверти кадра */}
+            <Topography color="#5A3DFF" glow={0} depthOfField={0} speed={0.15} intro={false} dpr={1} />
           </Suspense>
         )}
         {art === 'still' && <Still image={relief} />}
