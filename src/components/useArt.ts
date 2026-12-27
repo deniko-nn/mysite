@@ -10,6 +10,9 @@ const hasGpu = () => {
   return !/swiftshader|llvmpipe|software|basic render/i.test(name);
 };
 
+// Видеокарта может отказать и на открытой странице
+const failures = ['webglcontextlost', 'webglcontextcreationerror'];
+
 let gpu: boolean | undefined;
 
 export function useArt() {
@@ -18,7 +21,16 @@ export function useArt() {
   useEffect(() => {
     // Ждём первую отрисовку, чтобы не задержать заголовок
     const timer = setTimeout(() => setArt((gpu ??= hasGpu()) ? 'live' : 'still'), 400);
-    return () => clearTimeout(timer);
+    // Сбойный canvas Chrome стирает до белого вместе с текстом над ним, поэтому до конца визита остаются картинки
+    const fail = () => {
+      gpu = false;
+      setArt('still');
+    };
+    failures.forEach(type => addEventListener(type, fail, true));
+    return () => {
+      clearTimeout(timer);
+      failures.forEach(type => removeEventListener(type, fail, true));
+    };
   }, []);
 
   return art;

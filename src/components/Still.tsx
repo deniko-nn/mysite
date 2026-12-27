@@ -13,7 +13,8 @@ export default function Still({ image }: { image: StaticImageData }) {
     picture.src = image.src;
     picture.decode().then(
       () => {
-        canvas.current?.getContext('2d')?.drawImage(picture, 0, 0);
+        // Холст в обычной памяти: сбой видеокарты его не сотрёт
+        canvas.current?.getContext('2d', { willReadFrequently: true })?.drawImage(picture, 0, 0);
         canvas.current?.classList.add('ready');
       },
       () => {} // картинка не загрузилась: остаётся тёмный фон страницы
