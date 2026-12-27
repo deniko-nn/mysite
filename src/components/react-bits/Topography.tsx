@@ -1175,7 +1175,7 @@ const Topography = ({
 
       pulseData.fill(0);
       pulses.forEach((p, i) => {
-        pulseData.set([p.x, p.z, p.age * 4.2, Math.exp(-p.age * 1.1) * smoother(p.age / 0.08)], i * 4);
+        pulseData.set([p.x, p.z, p.age * 4.2, Math.exp(-p.age * 1.1) * smoother(p.age / 0.35)], i * 4);
       });
 
       gl.bindVertexArray(vao);
@@ -1417,7 +1417,8 @@ const Topography = ({
 
     const frame = (now: number) => {
       raf = 0;
-      if (tooSoon(now, last)) {
+      // Рельефу 30 кадров мало: тонкие линии и волна от нажатия дёргаются. С порогом 9 мс их от 60 до 100 на любом экране
+      if (tooSoon(now, last, 9)) {
         raf = requestAnimationFrame(frame);
         return;
       }

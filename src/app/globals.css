@@ -154,6 +154,7 @@ main {
     position: sticky;
     top: 0;
     height: 100lvh;
+    opacity: 0.15;
   }
 }
 

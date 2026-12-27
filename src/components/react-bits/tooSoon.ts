@@ -5,9 +5,9 @@ let spent = 0;
 
 // Живым фонам хватает 30 кадров в секунду. На обычном экране это вдвое меньше работы для видеокарты, на игровом 144 Гц
 // впятеро. Порог 26 мс, а не 33: на экране 75 Гц иначе осталось бы 25 кадров
-export const tooSoon = (now: number, last: number) => {
+export const tooSoon = (now: number, last: number, pause = 26) => {
   const gap = now - last;
-  if (gap < 26) return true;
+  if (gap < pause) return true;
   if (last) {
     drawn++;
     // Одна долгая заминка не в счёт: её даёт загрузка, а не видеокарта
