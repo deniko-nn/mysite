@@ -32,6 +32,7 @@ const effects: Record<string, React.ReactNode> = {
       density={1}
       fontSize={18}
       characters="{}[]()<>/=;:+*&#01абвгде"
+      intro={false}
     />
   ),
   'sayty-na-konstruktorah': (
@@ -43,9 +44,10 @@ const effects: Record<string, React.ReactNode> = {
       tilt={0.4}
       gloss={0.5}
       grain={0}
+      intro={false}
     />
   ),
-  'seo-prodvizhenie': <Radar color={VIOLET} backgroundColor={DARK} scale={1.1} trail={0.5} glow={1.4} />,
+  'seo-prodvizhenie': <Radar color={VIOLET} backgroundColor={DARK} scale={1.1} trail={0.5} glow={1.4} intro={false} />,
   'kontekstnaya-reklama': (
     <MagnetLines
       lineColor={VIOLET}
@@ -56,6 +58,7 @@ const effects: Record<string, React.ReactNode> = {
       radius={260}
       fade={0}
       idle
+      intro={false}
     />
   ),
   'reklama-google': (
@@ -66,9 +69,10 @@ const effects: Record<string, React.ReactNode> = {
       density={0.9}
       zoom={2.4}
       backgroundGlow={0.25}
+      intro={false}
     />
   ),
-  'pravki-na-sayte': <FaultyTerminal tint={VIOLET} curvature={0.1} brightness={1.3} />
+  'pravki-na-sayte': <FaultyTerminal tint={VIOLET} curvature={0.1} brightness={1.3} pageLoadAnimation={false} />
 };
 
 // Снимки тех же эффектов для устройств без видеокарты

@@ -12,10 +12,10 @@ export default function FooterWaves() {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
 
-  // Волна грузится, когда до подвала остался один экран
+  // Волна грузится заранее, когда до подвала осталось два экрана
   useEffect(() => {
     const observer = new IntersectionObserver(([{ isIntersecting }]) => isIntersecting && setNear(true), {
-      rootMargin: '100%'
+      rootMargin: '200%'
     });
     observer.observe(box.current!);
     return () => observer.disconnect();
@@ -40,6 +40,7 @@ export default function FooterWaves() {
             spread={0.05}
             amplitude={0.08}
             speed={0.3}
+            intro={false}
           />
         </Suspense>
       )}

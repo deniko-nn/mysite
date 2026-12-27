@@ -40,6 +40,9 @@ export default function Footer() {
               <Link href="/uslugi/">Все услуги</Link>
             </li>
             <li>
+              <Link href="/keysy/">Кейсы</Link>
+            </li>
+            <li>
               <Link href="/#kak-ya-rabotayu">Как я работаю</Link>
             </li>
             <li>
@@ -50,6 +53,9 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/soglasie-na-obrabotku-dannyh/">Согласие на обработку данных</Link>
+            </li>
+            <li>
+              <Link href="/politika-kuki/">Куки</Link>
             </li>
           </ul>
         </nav>

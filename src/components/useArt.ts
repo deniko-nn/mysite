@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 // Живой фон рисует видеокарта. Без неё он занял бы процессор и подвесил страницу, поэтому там остаётся картинка.
 const hasGpu = () => {
@@ -10,28 +10,36 @@ const hasGpu = () => {
   return !/swiftshader|llvmpipe|software|basic render/i.test(name);
 };
 
-// Видеокарта может отказать и на открытой странице
-const failures = ['webglcontextlost', 'webglcontextcreationerror'];
+// Ответ один на все фоны: на следующей странице они появляются без ожидания
+let art: 'live' | 'still' | undefined;
+const watchers = new Set<() => void>();
 
-let gpu: boolean | undefined;
+const choose = (next: 'live' | 'still') => {
+  art = next;
+  watchers.forEach(update => update());
+};
 
-export function useArt() {
-  const [art, setArt] = useState<'live' | 'still'>();
+const start = () => {
+  // Сначала первая отрисовка, чтобы не задержать заголовок
+  requestAnimationFrame(() => setTimeout(() => art ?? choose(hasGpu() ? 'live' : 'still')));
+  // Видеокарта может отказать и на открытой странице. Сбойный canvas Chrome стирает до белого вместе с текстом
+  // над ним, поэтому до конца визита остаются картинки
+  ['webglcontextlost', 'webglcontextcreationerror'].forEach(type =>
+    addEventListener(type, () => choose('still'), true)
+  );
+};
 
-  useEffect(() => {
-    // Ждём первую отрисовку, чтобы не задержать заголовок
-    const timer = setTimeout(() => setArt((gpu ??= hasGpu()) ? 'live' : 'still'), 400);
-    // Сбойный canvas Chrome стирает до белого вместе с текстом над ним, поэтому до конца визита остаются картинки
-    const fail = () => {
-      gpu = false;
-      setArt('still');
-    };
-    failures.forEach(type => addEventListener(type, fail, true));
-    return () => {
-      clearTimeout(timer);
-      failures.forEach(type => removeEventListener(type, fail, true));
-    };
-  }, []);
+const subscribe = (update: () => void) => {
+  if (!watchers.size && !art) start();
+  watchers.add(update);
+  return () => {
+    watchers.delete(update);
+  };
+};
 
-  return art;
-}
+export const useArt = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => art,
+    () => undefined
+  );

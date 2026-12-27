@@ -3,10 +3,10 @@ import { typo } from '@/site';
 import ContactList from './ContactList';
 import Crumbs from './Crumbs';
 
-type Props = { path: string; title: string; lead: string; sections: Pair[] };
+type Props = { path: string; title: string; lead: string; sections: Pair[]; motif?: 'cookies' };
 
-// Политика и согласие. Меняете текст, поменяйте и дату внизу
-export default function Legal({ path, title, lead, sections }: Props) {
+// Политика, согласие и куки. Меняете текст, поменяйте и дату внизу
+export default function Legal({ path, title, lead, sections, motif }: Props) {
   return (
     <>
       <div className="wrap page-head legal">
@@ -15,7 +15,7 @@ export default function Legal({ path, title, lead, sections }: Props) {
         <p className="lead">{typo(lead)}</p>
       </div>
       <div className="wrap block">
-        <div className="plate legal__text">
+        <div className="plate legal__text" data-motif={motif}>
           {sections.map(([name, text]) => (
             <section key={name}>
               <h2>{typo(name)}</h2>
@@ -26,7 +26,7 @@ export default function Legal({ path, title, lead, sections }: Props) {
             <h2>Мои контакты</h2>
             <ContactList />
           </section>
-          <p>{typo('Версия от 27 декабря 2026 года.')}</p>
+          <p>{typo('Версия от 28 декабря 2026 года.')}</p>
         </div>
       </div>
     </>

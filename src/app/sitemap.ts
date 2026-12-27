@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { casePath, cases } from '@/cases';
 import { servicePath, services } from '@/services';
 import { abs } from '@/site';
 
@@ -9,8 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/',
     '/uslugi/',
     ...services.map(({ slug }) => servicePath(slug)),
+    '/keysy/',
+    ...cases.map(({ slug }) => casePath(slug)),
     '/kontakty/',
     '/politika-konfidentsialnosti/',
+    '/politika-kuki/',
     '/soglasie-na-obrabotku-dannyh/'
   ].map(path => ({ url: abs(path) }));
 }

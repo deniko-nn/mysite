@@ -8,6 +8,7 @@ import PillNav from './react-bits/PillNav';
 
 const items = [
   { label: 'Услуги', href: '/uslugi/' },
+  { label: 'Кейсы', href: '/keysy/' },
   { label: 'Как я работаю', href: '/#kak-ya-rabotayu' },
   { label: 'Вопросы', href: '/#voprosy' },
   { label: 'Контакты', href: '/kontakty/' }

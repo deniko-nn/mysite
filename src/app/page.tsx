@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import CaseCards from '@/components/CaseCards';
 import Faq from '@/components/Faq';
 import LeadSection from '@/components/LeadSection';
 import Process from '@/components/Process';
@@ -53,6 +55,15 @@ export default function Home() {
         <ServiceList />
       </section>
       <StartHere />
+      <section className="wrap block">
+        <h2>Кейсы</h2>
+        <CaseCards slugs={['avtobit24', 'antomotors']} />
+        <p>
+          <Link className="button button--big" href="/keysy/">
+            Все кейсы
+          </Link>
+        </p>
+      </section>
       <Process />
       <Faq id="voprosy" items={faq} />
       <LeadSection />

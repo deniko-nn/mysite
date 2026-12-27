@@ -1,0 +1,383 @@
+/* Заставка при первом заходе. Метку data-intro ставит скрипт из Preloader.tsx.
+   Движутся только translate, rotate, scale и opacity: их рисует видеокарта, и полёт не дёргается, пока грузится сайт */
+.intro {
+  --w: clamp(150px, 26vmin, 250px);
+  /* Логотип нарисован в координатах 500 × 512 */
+  --u: calc(var(--w) / 500);
+
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  place-content: center;
+  overflow: clip;
+  background: var(--bg);
+
+  [data-intro] & {
+    display: grid;
+    /* Если скрипт не снимет заставку, она исчезнет сама */
+    animation: intro-timeout 0s 5s forwards;
+  }
+
+  /* Сайт готов: пролетаем сквозь букву */
+  [data-intro='off'] & {
+    pointer-events: none;
+    animation: intro-gone 0.5s ease-in forwards;
+  }
+}
+
+.intro__mark {
+  position: relative;
+  width: var(--w);
+  height: calc(512 * var(--u));
+  transform-origin: 56% 38%;
+
+  [data-intro='off'] & {
+    animation: intro-through 0.5s cubic-bezier(0.7, 0, 0.9, 0.5) forwards;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.intro__dim {
+  fill: #fff;
+  opacity: 0.14;
+}
+
+/* Комета тянет за собой край этого окна, и буква с орбитой загораются под ней */
+.intro__wipe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.intro__lit {
+  position: absolute;
+  inset: 0;
+  fill: #fff;
+}
+
+.intro__comet {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  .intro__star {
+    inset: calc(-46 * var(--u)) auto auto calc(-32 * var(--u));
+    width: calc(64 * var(--u));
+    height: calc(92 * var(--u));
+    fill: var(--neon);
+    animation:
+      comet-land 0.45s 1.05s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+      comet-wait 0.6s 1.7s ease-in-out infinite alternate;
+  }
+}
+
+.intro__turn {
+  position: absolute;
+}
+
+.intro__tail {
+  position: absolute;
+  top: calc(-15 * var(--u));
+  right: 0;
+  width: calc(1100 * var(--u));
+  height: calc(30 * var(--u));
+  background: linear-gradient(90deg, transparent, var(--violet) 55%, #fff);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  transform-origin: right;
+  animation: comet-tail 1.1s linear both;
+}
+
+.intro__wipe,
+.intro__lit,
+.intro__comet,
+.intro__turn {
+  animation-duration: 1.1s;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.intro__wipe {
+  animation-name: comet-wipe;
+}
+
+.intro__lit {
+  animation-name: comet-unwipe;
+}
+
+.intro__comet {
+  animation-name: comet-fly;
+}
+
+.intro__turn {
+  animation-name: comet-turn;
+}
+
+@keyframes intro-timeout {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-gone {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@keyframes intro-through {
+  to {
+    scale: 12;
+  }
+}
+
+/* Хвост короче, когда комета тормозит */
+@keyframes comet-tail {
+  0% {
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  55% {
+    scale: 0.7 1;
+  }
+
+  100% {
+    scale: 0 0.4;
+  }
+}
+
+@keyframes comet-land {
+  0% {
+    scale: 1;
+  }
+
+  35% {
+    scale: 2.2;
+  }
+}
+
+/* Сайт ещё грузится: звезда мигает, чтобы заставка не казалась зависшей */
+@keyframes comet-wait {
+  to {
+    scale: 0.5;
+  }
+}
+
+/* Путь кометы: 16 равных долей времени, скорость падает к концу. Последняя точка совпадает со звездой логотипа */
+@keyframes comet-fly {
+  0% {
+    translate: calc(-1900 * var(--u)) calc(-760 * var(--u));
+  }
+
+  6.25% {
+    translate: calc(-1744 * var(--u)) calc(-691 * var(--u));
+  }
+
+  12.5% {
+    translate: calc(-1544 * var(--u)) calc(-600 * var(--u));
+  }
+
+  18.75% {
+    translate: calc(-1310 * var(--u)) calc(-487 * var(--u));
+  }
+
+  25% {
+    translate: calc(-1053 * var(--u)) calc(-357 * var(--u));
+  }
+
+  31.25% {
+    translate: calc(-792 * var(--u)) calc(-216 * var(--u));
+  }
+
+  37.5% {
+    translate: calc(-542 * var(--u)) calc(-73 * var(--u));
+  }
+
+  43.75% {
+    translate: calc(-316 * var(--u)) calc(66 * var(--u));
+  }
+
+  50% {
+    translate: calc(-122 * var(--u)) calc(199 * var(--u));
+  }
+
+  56.25% {
+    translate: calc(21 * var(--u)) calc(337 * var(--u));
+  }
+
+  62.5% {
+    translate: calc(183 * var(--u)) calc(341 * var(--u));
+  }
+
+  68.75% {
+    translate: calc(305 * var(--u)) calc(288 * var(--u));
+  }
+
+  75% {
+    translate: calc(388 * var(--u)) calc(226 * var(--u));
+  }
+
+  81.25% {
+    translate: calc(439 * var(--u)) calc(169 * var(--u));
+  }
+
+  87.5% {
+    translate: calc(468 * var(--u)) calc(126 * var(--u));
+  }
+
+  93.75% {
+    translate: calc(482 * var(--u)) calc(100 * var(--u));
+  }
+
+  100% {
+    translate: calc(486 * var(--u)) calc(92 * var(--u));
+  }
+}
+
+@keyframes comet-turn {
+  0% {
+    rotate: 23deg;
+  }
+
+  6.25% {
+    rotate: 24deg;
+  }
+
+  12.5% {
+    rotate: 25deg;
+  }
+
+  18.75% {
+    rotate: 26deg;
+  }
+
+  25% {
+    rotate: 28deg;
+  }
+
+  31.25% {
+    rotate: 29deg;
+  }
+
+  37.5% {
+    rotate: 31deg;
+  }
+
+  43.75% {
+    rotate: 33deg;
+  }
+
+  50% {
+    rotate: 37deg;
+  }
+
+  56.25% {
+    rotate: 35deg;
+  }
+
+  62.5% {
+    rotate: -15deg;
+  }
+
+  68.75% {
+    rotate: -31deg;
+  }
+
+  75% {
+    rotate: -43deg;
+  }
+
+  81.25% {
+    rotate: -53deg;
+  }
+
+  87.5% {
+    rotate: -59deg;
+  }
+
+  93.75% {
+    rotate: -63deg;
+  }
+
+  100% {
+    rotate: -64deg;
+  }
+}
+
+@keyframes comet-wipe {
+  0% {
+    translate: -100%;
+  }
+  50% {
+    translate: -100%;
+  }
+  56.25% {
+    translate: -95.8%;
+  }
+  62.5% {
+    translate: -63.4%;
+  }
+  68.75% {
+    translate: -38.9%;
+  }
+  75% {
+    translate: -22.4%;
+  }
+  81.25% {
+    translate: -12.2%;
+  }
+  87.5% {
+    translate: -6.4%;
+  }
+  93.75% {
+    translate: -3.6%;
+  }
+  100% {
+    translate: 0%;
+  }
+}
+
+@keyframes comet-unwipe {
+  0% {
+    translate: 100%;
+  }
+  50% {
+    translate: 100%;
+  }
+  56.25% {
+    translate: 95.8%;
+  }
+  62.5% {
+    translate: 63.4%;
+  }
+  68.75% {
+    translate: 38.9%;
+  }
+  75% {
+    translate: 22.4%;
+  }
+  81.25% {
+    translate: 12.2%;
+  }
+  87.5% {
+    translate: 6.4%;
+  }
+  93.75% {
+    translate: 3.6%;
+  }
+  100% {
+    translate: 0%;
+  }
+}
