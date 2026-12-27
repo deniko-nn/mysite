@@ -15,7 +15,7 @@ export default function Still({ image }: { image: StaticImageData }) {
       () => {
         // Холст в обычной памяти: сбой видеокарты его не сотрёт
         canvas.current?.getContext('2d', { willReadFrequently: true })?.drawImage(picture, 0, 0);
-        canvas.current?.classList.add('ready');
+        canvas.current?.classList.add('ready'); // заставка ждёт эту метку
       },
       () => {} // картинка не загрузилась: остаётся тёмный фон страницы
     );

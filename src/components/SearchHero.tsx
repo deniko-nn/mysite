@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { lazy, Suspense, useRef, useState } from 'react';
 import { servicePath } from '@/services';
 import { typo } from '@/site';
-import TextType from './react-bits/TextType';
 import Title from './Title';
+import Typing from './Typing';
 import { useArt } from './useArt';
 
 const LaserFlow = lazy(() => import('./react-bits/LaserFlow'));
@@ -34,8 +34,6 @@ export default function SearchHero() {
   const [sample, setSample] = useState(0);
 
   const query = typed.trim() || (art ? samples[sample] : 'ваш запрос');
-  // Кто отключил анимацию в системе, видит один пример вместо смены
-  const calm = !!art && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return (
     <section className="hero" data-art={art}>
@@ -47,6 +45,7 @@ export default function SearchHero() {
               surfaceRef={panel}
               color="#5A3DFF"
               {...(innerWidth < 700 ? { beamPosition: 0.875, dpr: 1 } : { beamPosition: 0.8 })}
+              intro={false}
             />
           </Suspense>
         </div>
@@ -85,21 +84,7 @@ export default function SearchHero() {
                   setSample(0);
                 }}
               />
-              {art && !focused && !typed && (
-                <TextType
-                  className="search__sample"
-                  aria-hidden="true"
-                  data-nosnippet=""
-                  text={calm ? samples[0] : samples}
-                  loop={!calm}
-                  typingSpeed={55}
-                  deletingSpeed={24}
-                  pauseDuration={2600}
-                  cursorStyle="bar"
-                  cursorColor="#39FF14"
-                  onSentenceComplete={(_, index) => setSample((index + 1) % samples.length)}
-                />
-              )}
+              {!focused && !typed && <Typing phrases={samples} onNext={setSample} />}
               <button className="button">Хочу здесь быть</button>
             </div>
           </Form>

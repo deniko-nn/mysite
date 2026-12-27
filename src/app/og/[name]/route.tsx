@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { ImageResponse } from 'next/og';
+import { cases } from '@/cases';
 import Logo from '@/components/Logo';
 import { services } from '@/services';
 import { typo } from '@/site';
@@ -9,10 +10,12 @@ export const dynamic = 'force-static';
 const titles: Record<string, string> = {
   'home.png': 'Разработка сайтов, которые находят в поиске',
   'uslugi.png': 'Сайты, SEO, реклама и правки',
+  'keysy.png': 'Кейсы',
   'kontakty.png': 'Расскажите, что нужно сделать',
   'politika-konfidentsialnosti.png': 'Политика конфиден\u00adциальности',
+  'politika-kuki.png': 'Куки на этом сайте',
   'soglasie-na-obrabotku-dannyh.png': 'Согласие на обработку данных',
-  ...Object.fromEntries(services.map(({ slug, h1 }) => [`${slug}.png`, h1]))
+  ...Object.fromEntries([...services, ...cases].map(({ slug, h1 }) => [`${slug}.png`, h1]))
 };
 
 export const generateStaticParams = () => Object.keys(titles).map(name => ({ name }));

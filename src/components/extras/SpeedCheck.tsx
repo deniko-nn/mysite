@@ -3,8 +3,11 @@
 import { useEffect, useState } from 'react';
 import { typo } from '@/site';
 
+const labels = ['до первого экрана', 'со шрифтами и анимацией'];
+
 export default function SpeedCheck() {
-  const [facts, setFacts] = useState<[string, string][]>([]);
+  // Место под числа занято сразу: блок не растёт и не сбивает переход к разделам ниже
+  const [values, setValues] = useState(['…', '…']);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -14,9 +17,9 @@ export default function SpeedCheck() {
       );
       const weight = files.reduce((sum, file) => sum + file.encodedBodySize, 0);
       if (!paint) return;
-      setFacts([
-        [`${(paint / 1000).toLocaleString('ru', { maximumFractionDigits: 1 })} с`, 'до первого экрана'],
-        [`${Math.round(weight / 1024)} КБ`, 'со шрифтами и анимацией']
+      setValues([
+        `${(paint / 1000).toLocaleString('ru', { maximumFractionDigits: 1 })} с`,
+        `${Math.round(weight / 1024)} КБ`
       ]);
     }, 1500);
     return () => clearTimeout(timer);
@@ -29,10 +32,10 @@ export default function SpeedCheck() {
         <p>{typo('Вот как он открылся у вас: на вашем устройстве и вашем интернете. Числа посчитал ваш браузер.')}</p>
       </div>
       <dl className="speed">
-        {facts.map(([value, label]) => (
+        {labels.map((label, index) => (
           <div key={label}>
             <dt>{label}</dt>
-            <dd>{value}</dd>
+            <dd>{values[index]}</dd>
           </div>
         ))}
       </dl>

@@ -19,6 +19,12 @@ export const site = {
 
 export const abs = (path: string) => site.url + path;
 
+// Папка сайта на домене: нужна в адресах файлов из public
+export const basePath = new URL(site.url).pathname.replace(/\/$/, '');
+
+// Единственная куки сайта. «1»: человек здесь уже был, «ok»: нажал «Принимаю»
+export const cookie = { name: 'denvorko', options: `; path=${basePath}/; max-age=31536000; samesite=lax; secure` };
+
 export const telLink = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
 
 export const whatsappLink = (text = '') =>

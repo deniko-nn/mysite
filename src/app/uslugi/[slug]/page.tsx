@@ -1,3 +1,5 @@
+import { cases } from '@/cases';
+import CaseCards from '@/components/CaseCards';
 import Crumbs from '@/components/Crumbs';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
@@ -38,6 +40,7 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = bySlug(slug);
   const path = servicePath(slug);
+  const done = cases.filter(item => item.service === slug).map(item => item.slug);
   return (
     <>
       <JsonLd
@@ -100,6 +103,13 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {extras[slug]}
+
+      {done.length > 0 && (
+        <section className="wrap block">
+          <h2>{typo('Кейс по этой услуге')}</h2>
+          <CaseCards slugs={done} />
+        </section>
+      )}
 
       <section className="wrap block price">
         <h2>{typo('От чего зависит цена')}</h2>

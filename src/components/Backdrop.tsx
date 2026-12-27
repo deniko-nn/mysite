@@ -21,6 +21,7 @@ export default function Backdrop() {
               glow={0.3}
               depthOfField={0}
               speed={0.15}
+              intro={false}
               dpr={Math.min(window.devicePixelRatio, 1.5)}
             />
           </Suspense>
