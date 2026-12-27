@@ -81,7 +81,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <section className="wrap block fit">
-        <div className="dee">
+        <div>
           <h2>Кому подойдёт</h2>
           <ul>
             {service.fit.map(text => (

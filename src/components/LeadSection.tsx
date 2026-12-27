@@ -4,7 +4,7 @@ import LeadForm from './LeadForm';
 
 export default function LeadSection({ service, as: Heading = 'h2' }: { service?: string; as?: 'h1' | 'h2' }) {
   return (
-    <section id="zayavka" className="wrap block split dee order">
+    <section id="zayavka" className="wrap block split order">
       <div>
         <Heading>{Heading === 'h1' ? 'Контакты' : typo('Расскажите о задаче')}</Heading>
         <p>{typo('Пишите как получится. В ответ пришлю вопросы, список работ и цену.')}</p>

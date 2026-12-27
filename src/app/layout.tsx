@@ -4,6 +4,7 @@ import Backdrop from '@/components/Backdrop';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
+import SmoothScroll from '@/components/SmoothScroll';
 import ClickSpark from '@/components/react-bits/ClickSpark';
 import { abs, site } from '@/site';
 import './globals.css';
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#content">
           К содержанию
         </a>
+        <SmoothScroll />
         <ClickSpark sparkColor="#39FF14">
           <Header />
           <main id="content">
