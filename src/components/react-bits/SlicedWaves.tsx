@@ -471,7 +471,7 @@ const SlicedWaves = ({
       const { width: w, height: h } = state;
       const { bars, halfBar, centerScale } = view;
       // Второй цвет стоит между крайними, и обе ленты меняют цвет вместе: иначе зелёный с фиолетовым дают бирюзовый
-      const palette = [s.color1, s.color1, s.color1, s.color2, s.color3, s.color3, s.color3, s.color2].map(toLinear);
+      const palette = [s.color1, s.color1, s.color1, s.color1, s.color2, s.color3, s.color3, s.color2].map(toLinear);
       const t = state.time;
       const thickness = (s.ribbonHeight * h * 0.5) / centerScale;
       const separation = (s.spread * h) / centerScale;
