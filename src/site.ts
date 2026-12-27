@@ -28,7 +28,11 @@ export const telegramLink = (text: string) => `${site.telegram}?text=${encodeURI
 
 // Короткие предлоги и тире не отрываются от соседнего слова при переносе строки
 export const typo = (text: string) =>
-  text.replace(/(?<=^|[\s(«])([а-яё]{1,2}) /gi, '$1\u00a0').replace(/ —/g, '\u00a0—');
+  text
+    .replace(/(?<=^|[\s(«])([а-яё]{1,2}) /gi, '$1\u00a0')
+    .replace(/ —/g, '\u00a0—')
+    // «что-то» не рвётся на дефисе
+    .replace(/-(?=то(?![а-яё]))/g, '-\u2060');
 
 export const pageMeta = (path: string, title: string, description: string): Metadata => ({
   title: { absolute: `${title} — ${site.name}` },

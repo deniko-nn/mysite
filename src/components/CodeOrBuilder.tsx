@@ -16,7 +16,7 @@ export default function CodeOrBuilder() {
   return (
     <section id="kod-ili-konstruktor" className="wrap block">
       <h2>{typo('Код или конструктор')}</h2>
-      <table className="table">
+      <table className="table versus">
         <thead>
           <tr>
             <td />
@@ -32,8 +32,8 @@ export default function CodeOrBuilder() {
           {rows.map(([name, code, builder]) => (
             <tr key={name}>
               <th scope="row">{name}</th>
-              <td data-label="На коде">{typo(code)}</td>
-              <td data-label="На конструкторе">{typo(builder)}</td>
+              <td data-label="Код">{typo(code)}</td>
+              <td data-label="Конструктор">{typo(builder)}</td>
             </tr>
           ))}
         </tbody>

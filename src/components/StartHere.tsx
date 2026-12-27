@@ -32,28 +32,26 @@ const cases = [
 
 export default function StartHere() {
   return (
-    <section className="violet start">
-      <div className="wrap">
-        <h2>С чего начать</h2>
-        <div className="start__cases">
-          {cases.map(({ when, then, slugs }, index) => (
-            <details key={when} name="start" open={index === 0}>
-              <summary>
-                <h3>{typo(when)}</h3>
-              </summary>
-              <div className="start__answer">
-                <p>{typo(then)}</p>
-                <p className="buttons">
-                  {slugs.map(slug => (
-                    <Link key={slug} className="button button--dark" href={servicePath(slug)}>
-                      {bySlug(slug).name}
-                    </Link>
-                  ))}
-                </p>
-              </div>
-            </details>
-          ))}
-        </div>
+    <section className="block bench start">
+      <h2>С чего начать</h2>
+      <div className="start__cases">
+        {cases.map(({ when, then, slugs }, index) => (
+          <details key={when} name="start" open={index === 0}>
+            <summary>
+              <h3>{typo(when)}</h3>
+            </summary>
+            <div className="start__answer">
+              <p>{typo(then)}</p>
+              <p className="buttons">
+                {slugs.map(slug => (
+                  <Link key={slug} className="button" href={servicePath(slug)}>
+                    {bySlug(slug).name}
+                  </Link>
+                ))}
+              </p>
+            </div>
+          </details>
+        ))}
       </div>
     </section>
   );

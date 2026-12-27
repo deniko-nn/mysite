@@ -2,6 +2,7 @@ import Link from 'next/link';
 import CodeOrBuilder from '@/components/CodeOrBuilder';
 import Crumbs from '@/components/Crumbs';
 import LeadSection from '@/components/LeadSection';
+import ServiceScene from '@/components/ServiceScene';
 import Title from '@/components/Title';
 import { servicePath, services } from '@/services';
 import { pageMeta, typo } from '@/site';
@@ -22,12 +23,15 @@ export default function Services() {
           {typo('Сделать сайт, привести на него людей и поддерживать в порядке. Каждую услугу можно взять отдельно.')}
         </p>
       </div>
-      <ul className="wrap cards">
+      <ul className="wrap block cards">
         {services.map(({ slug, name, lead }) => (
           <li key={slug}>
             <Link href={servicePath(slug)}>
-              <h2>{name}</h2>
-              <p>{typo(lead)}</p>
+              <ServiceScene slug={slug} />
+              <div>
+                <h2>{name}</h2>
+                <p>{typo(lead)}</p>
+              </div>
             </Link>
           </li>
         ))}

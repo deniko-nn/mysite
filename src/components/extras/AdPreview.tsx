@@ -36,7 +36,7 @@ export default function AdPreview({ network }: { network: keyof typeof networks 
   const [text, setText] = useState('Смета за день, договор, свои бригады. Замер бесплатно.');
 
   return (
-    <section className="wrap block split">
+    <section className="block bench split">
       <div>
         <h2>{typo(heading)}</h2>
         <p>{typo(note)}</p>
@@ -47,7 +47,7 @@ export default function AdPreview({ network }: { network: keyof typeof networks 
         </label>
         <label className="field">
           Текст
-          <textarea rows={3} value={text} onChange={event => setText(event.target.value)} />
+          <textarea rows={4} value={text} onChange={event => setText(event.target.value)} />
           <Limit used={count(text)} max={max.text} />
         </label>
       </div>

@@ -70,7 +70,7 @@ export default async function ServicePage({ params }: Props) {
 
       <section className="wrap block split">
         <h2>{typo('Что входит в работу')}</h2>
-        <ul className="rows">
+        <ul className="rows plate">
           {service.includes.map(([title, text]) => (
             <li key={title}>
               <h3>{title}</h3>
@@ -80,32 +80,30 @@ export default async function ServicePage({ params }: Props) {
         </ul>
       </section>
 
-      <section className="violet">
-        <div className="wrap fit">
-          <div>
-            <h2>Кому подойдёт</h2>
-            <ul>
-              {service.fit.map(text => (
-                <li key={text}>{typo(text)}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2>{typo('Когда лучше не брать')}</h2>
-            <ul>
-              {service.unfit.map(text => (
-                <li key={text}>{typo(text)}</li>
-              ))}
-            </ul>
-          </div>
+      <section className="wrap block fit">
+        <div className="dee">
+          <h2>Кому подойдёт</h2>
+          <ul>
+            {service.fit.map(text => (
+              <li key={text}>{typo(text)}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>{typo('Когда лучше не брать')}</h2>
+          <ul>
+            {service.unfit.map(text => (
+              <li key={text}>{typo(text)}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {extras[slug]}
 
-      <section className="wrap block split">
+      <section className="wrap block price">
         <h2>{typo('От чего зависит цена')}</h2>
-        <ul className="rows">
+        <ul>
           {service.price.map(([title, text]) => (
             <li key={title}>
               <h3>{title}</h3>

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
+import { maskPhone, phonePattern } from '@/phone';
 import { services } from '@/services';
 import { site, telegramLink, typo, whatsappLink } from '@/site';
 import Stepper, { Step } from './react-bits/Stepper';
@@ -29,6 +30,44 @@ const DETAILS_LIMIT = 2000;
 
 type Preset = { needs?: string[]; details?: string };
 
+function Phone({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const [refused, setRefused] = useState(false);
+
+  const type = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const input = event.target;
+    const next = maskPhone(input.value, value) ?? value;
+    // Маска двигает скобки и чёрточки, а курсор должен остаться после той же цифры
+    let after = input.value.slice(input.selectionEnd!).replace(/\D/g, '').length;
+    let caret = next.length;
+    while (after && caret) if (/\d/.test(next[--caret])) after--;
+    setRefused(maskPhone(input.value, value) === undefined);
+    input.value = next;
+    input.setSelectionRange(caret, caret);
+    onChange(next);
+  };
+
+  return (
+    <label className="field" data-refused={refused || undefined}>
+      Телефон
+      <input
+        type="tel"
+        required
+        autoComplete="tel"
+        placeholder="+7 (___) ___-__-__"
+        pattern={phonePattern}
+        value={value}
+        onChange={type}
+        onBlur={() => setRefused(false)}
+      />
+      <span className="lead-form__error">
+        {typo(
+          'Проверьте номер: код Казахстана или России и всего десять цифр после +7. Если номер другой страны, напишите мне в WhatsApp.'
+        )}
+      </span>
+    </label>
+  );
+}
+
 // Услуга, выбранная на одной странице, остаётся отмеченной в формах на остальных
 let chosen: string[] = [];
 
@@ -37,7 +76,7 @@ function Fields({ needs: presetNeeds = chosen, details: presetDetails = '' }: Pr
   const [details, setDetails] = useState(presetDetails);
   const [address, setAddress] = useState('');
   const [name, setName] = useState('');
-  const [contact, setContact] = useState('');
+  const [phone, setPhone] = useState('');
   const [agreed, setAgreed] = useState(false);
   const [status, setStatus] = useState<'sending' | 'sent' | 'failed'>('sending');
   // Подсказки появляются, когда с ошибкой попробовали пойти дальше
@@ -48,7 +87,7 @@ function Fields({ needs: presetNeeds = chosen, details: presetDetails = '' }: Pr
 
   const message = [
     `Здравствуйте! Меня зовут ${name.trim()}.`,
-    `Связаться со мной: ${contact.trim()}`,
+    `Телефон: ${phone.replace(/[^\d+]/g, '')}`,
     `Нужно: ${needs.join(', ')}.`,
     address.trim() && `Сайт: ${address.trim()}`,
     details.trim(),
@@ -98,7 +137,7 @@ function Fields({ needs: presetNeeds = chosen, details: presetDetails = '' }: Pr
           {status === 'sending' && <p>Отправляю…</p>}
           {status === 'sent' && (
             <p>
-              <b>Заявка отправлена.</b> {typo('Напишу или позвоню:')} {contact}
+              <b>Заявка отправлена.</b> {typo('Напишу или позвоню:')} {phone.replaceAll(' ', '\u00a0')}
             </p>
           )}
           {status === 'failed' && (
@@ -189,19 +228,7 @@ function Fields({ needs: presetNeeds = chosen, details: presetDetails = '' }: Pr
             />
             <span className="lead-form__error">{typo('Напишите имя, хотя бы две буквы.')}</span>
           </label>
-          <label className="field">
-            Телефон или Telegram для ответа
-            <input
-              required
-              autoComplete="tel"
-              maxLength={100}
-              // Десять цифр номера, ник или ссылка латиницей, почта
-              pattern="(?:\D*\d){10,15}\D*|\s*\S*[A-Za-z]\w{4,}\S*\s*|\s*\S+@\S+\.\S+\s*"
-              value={contact}
-              onChange={event => setContact(event.target.value)}
-            />
-            <span className="lead-form__error">{typo('Напишите номер целиком или ник, например @vash_nik.')}</span>
-          </label>
+          <Phone value={phone} onChange={setPhone} />
           <label className="consent">
             <input type="checkbox" required checked={agreed} onChange={event => setAgreed(event.target.checked)} />
             <span>

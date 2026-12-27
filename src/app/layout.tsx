@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Geologica } from 'next/font/google';
+import Backdrop from '@/components/Backdrop';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
@@ -49,7 +50,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <ClickSpark sparkColor="#39FF14">
           <Header />
-          <main id="content">{children}</main>
+          <main id="content">
+            <Backdrop />
+            {children}
+          </main>
           <Footer />
         </ClickSpark>
       </body>

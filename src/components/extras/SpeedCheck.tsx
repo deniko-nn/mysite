@@ -23,7 +23,7 @@ export default function SpeedCheck() {
   }, []);
 
   return (
-    <section className="wrap block split">
+    <section className="block bench split">
       <div>
         <h2>{typo('Этот сайт тоже на коде')}</h2>
         <p>{typo('Вот как он открылся у вас: на вашем устройстве и вашем интернете. Числа посчитал ваш браузер.')}</p>
