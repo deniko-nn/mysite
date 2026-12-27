@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { servicePath, services } from '@/services';
-import { site, telLink } from '@/site';
+import { site, telLink, whatsappLink } from '@/site';
 import Logo from './Logo';
 
 export default function Footer() {
@@ -41,7 +41,7 @@ export default function Footer() {
               <a href={telLink}>{site.phone}</a>
             </li>
             <li>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={whatsappLink()}>WhatsApp</a>
             </li>
             <li>
               <a href={site.telegram}>Telegram</a>

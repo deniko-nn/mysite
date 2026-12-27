@@ -4,8 +4,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/check-seo.mjs",
-    "preview": "npx serve out"
+    "postbuild": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

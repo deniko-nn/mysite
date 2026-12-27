@@ -3,7 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useState } from 'react';
 import { services } from '@/services';
-import { mailLink, typo, whatsappLink } from '@/site';
+import { telegramLink, typo, whatsappLink } from '@/site';
 import Stepper, { Step } from './react-bits/Stepper';
 
 const choices = [...services.map(({ name }) => name), 'Не знаю, посоветуйте'];
@@ -61,7 +61,9 @@ function Fields({ needs: presetNeeds = [], details: presetDetails = '' }: Preset
             <a className="button" href={whatsappLink(message)} target="_blank" rel="noopener">
               Открыть ещё раз
             </a>
-            <a href={mailLink(message)}>Отправить письмом</a>
+            <a href={telegramLink(message)} target="_blank" rel="noopener">
+              Отправить в Telegram
+            </a>
           </p>
         </div>
       }
@@ -109,8 +111,10 @@ function Fields({ needs: presetNeeds = [], details: presetDetails = '' }: Preset
           <p>Такое сообщение мы получим:</p>
           <blockquote>{message}</blockquote>
           <p>
-            {typo('В WhatsApp текст уже будет в чате, останется отправить. Удобнее почта?')}{' '}
-            <a href={mailLink(message)}>Отправить письмом</a>
+            {typo('В WhatsApp текст уже будет в чате, останется отправить. Удобнее Telegram?')}{' '}
+            <a href={telegramLink(message)} target="_blank" rel="noopener">
+              Отправить туда
+            </a>
           </p>
         </div>
       </Step>

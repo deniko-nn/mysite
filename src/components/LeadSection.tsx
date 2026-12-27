@@ -1,4 +1,4 @@
-import { site, telLink, typo } from '@/site';
+import { site, telLink, typo, whatsappLink } from '@/site';
 import LeadForm from './LeadForm';
 
 export default function LeadSection({ service, as: Heading = 'h2' }: { service?: string; as?: 'h1' | 'h2' }) {
@@ -12,7 +12,7 @@ export default function LeadSection({ service, as: Heading = 'h2' }: { service?:
             <a href={telLink}>{site.phone}</a>
           </li>
           <li>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={whatsappLink()}>WhatsApp</a>
           </li>
           <li>
             <a href={site.telegram}>Telegram</a>

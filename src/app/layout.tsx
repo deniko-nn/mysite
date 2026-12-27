@@ -31,7 +31,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 url: abs('/'),
                 logo: abs('/apple-icon.png'),
                 telephone: site.phone,
-                email: site.email,
                 sameAs: [site.telegram]
               },
               {

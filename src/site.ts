@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 
-// Адрес и контакты пока заглушки. Замените их до публикации, остальное подтянется само.
+// Адрес и контакты для всего сайта: страниц, карты сайта, микроразметки и заявок
 export const site = {
   name: 'Denvorko',
-  // Без косой черты в конце. Если сайт лежит в папке, укажите её: https://имя.github.io/mysite
-  url: 'https://example.com',
+  // Без косой черты в конце. Папка /mysite нужна, пока сайт живёт на github.io
+  url: 'https://deniko-nn.github.io/mysite',
   // На этот номер открывается WhatsApp с готовым текстом заявки
-  phone: '+7 (000) 000-00-00',
-  email: 'hello@example.com',
-  telegram: 'https://t.me/example',
+  phone: '+7 (705) 757-91-90',
+  telegram: 'https://t.me/denvorko',
   // Коды подтверждения из Google Search Console и Яндекс Вебмастера
   googleVerification: '',
   yandexVerification: ''
@@ -18,11 +17,10 @@ export const abs = (path: string) => site.url + path;
 
 export const telLink = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
 
-export const whatsappLink = (text: string) =>
+export const whatsappLink = (text = '') =>
   `https://wa.me/${site.phone.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
 
-export const mailLink = (text: string) =>
-  `mailto:${site.email}?subject=${encodeURIComponent('Заявка с сайта')}&body=${encodeURIComponent(text)}`;
+export const telegramLink = (text: string) => `${site.telegram}?text=${encodeURIComponent(text)}`;
 
 // Короткие предлоги и тире не отрываются от соседнего слова при переносе строки
 export const typo = (text: string) =>

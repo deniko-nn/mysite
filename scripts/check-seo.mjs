@@ -72,6 +72,3 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`\nSEO в порядке, страниц: ${Object.keys(pages).length}`);
-if (/example|000-00-00/.test(root + text(pages['/kontakty/']))) {
-  console.warn('Перед публикацией замените адрес сайта и контакты в src/site.ts\n');
-}
