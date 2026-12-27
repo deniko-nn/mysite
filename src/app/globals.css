@@ -207,8 +207,8 @@ main {
 .bench {
   margin-inline: var(--edge);
   padding: clamp(20px, 5vw, 76px);
-  border: clamp(10px, 1.6vw, 24px) solid var(--neon);
-  border-right-width: clamp(26px, 14vw - 40px, 148px);
+  border: clamp(10px, 2.2vw, 32px) solid var(--neon);
+  border-right-width: clamp(26px, 17vw - 48px, 196px);
   border-radius: 0 clamp(72px, 20vw, 300px) clamp(72px, 20vw, 300px) 0;
   background: var(--bg);
 
@@ -812,6 +812,7 @@ main {
 /* Вопросы */
 .split:has(> .faq) {
   --size: clamp(68px, 6.4vw, 92px);
+  --cap: clamp(64px, 9vw, 132px);
 
   /* Заголовок на одной линии с первым вопросом */
   > h2 {
@@ -825,8 +826,11 @@ main {
   display: grid;
   gap: 10px;
 
-  details {
+  :is(details, summary) {
     border-radius: 0 calc(var(--size) / 2) calc(var(--size) / 2) 0;
+  }
+
+  details {
     background: var(--plate);
     transition: background-color 0.3s;
 
@@ -836,7 +840,7 @@ main {
 
     p {
       max-width: 42em;
-      padding: 4px calc(var(--size) + 8px) 28px clamp(20px, 2.4vw, 36px);
+      padding: 4px calc(var(--cap) + 20px) 28px clamp(20px, 2.4vw, 36px);
     }
   }
 }
@@ -847,7 +851,8 @@ main {
   justify-content: space-between;
   gap: 20px;
   min-height: var(--size);
-  padding: 8px 8px 8px clamp(20px, 2.4vw, 36px);
+  padding: 8px calc((var(--cap) - 32px) / 2) 8px clamp(20px, 2.4vw, 36px);
+  background: linear-gradient(90deg, transparent calc(100% - var(--cap)), var(--neon) 0);
   list-style: none;
   cursor: pointer;
 
@@ -857,13 +862,12 @@ main {
 
   &::after {
     flex: none;
-    width: calc(var(--size) - 16px);
+    width: 32px;
     aspect-ratio: 1;
-    border-radius: 50%;
+    margin-left: calc((var(--cap) - 32px) / 2);
     background:
-      linear-gradient(var(--bg) 0 0) center / 40% 4px no-repeat,
-      linear-gradient(var(--bg) 0 0) center / 4px 40% no-repeat,
-      var(--neon);
+      linear-gradient(var(--bg) 0 0) center / 100% 4px no-repeat,
+      linear-gradient(var(--bg) 0 0) center / 4px 100% no-repeat;
     content: '';
     transition: rotate 0.3s;
   }
@@ -904,9 +908,13 @@ main {
 }
 
 .rows {
+  --arc: clamp(12px, 3.6vw, 52px);
+
   display: grid;
   gap: clamp(24px, 2.8vw, 40px);
+  margin-right: var(--arc);
   padding: var(--top) clamp(24px, 4.4vw, 64px);
+  box-shadow: var(--arc) 0 0 var(--neon);
 
   li {
     display: grid;
@@ -930,7 +938,7 @@ main {
 
   /* У первой карточки один брусок, у последней четыре. На телефоне они лежат в ряд, на компьютере стоят стопкой */
   li {
-    --bar: 32px;
+    --bar: 44px;
     --brick: calc((100% + 8px) / var(--step));
     --size: calc(var(--step) * 25% - 8px) var(--bar);
     --to: 90deg;
@@ -1043,7 +1051,7 @@ main {
 /* Код или конструктор: столбцы стоят отдельными плитами */
 .versus {
   --radius: clamp(28px, 6vw, 88px);
-  --arc: clamp(8px, 1.8vw, 28px);
+  --arc: clamp(8px, 2.8vw, 40px);
 
   @media (min-width: 700px) {
     --space: calc(var(--arc) + 6px);
@@ -1112,7 +1120,7 @@ main {
 .order {
   --bowl: clamp(64px, 20vw, 320px);
   --corner: clamp(32px, 5vw, 64px);
-  --arc: clamp(10px, 2.8vw, 44px);
+  --arc: clamp(10px, 4.4vw, 64px);
 
   padding-block: clamp(56px, 8vw, 128px);
 
@@ -1125,7 +1133,7 @@ main {
     box-shadow: var(--arc) 0 0 var(--neon);
 
     @media (min-width: 960px) {
-      right: var(--gap);
+      right: calc(var(--arc) + 8px);
     }
   }
 
@@ -1499,7 +1507,7 @@ main {
 
 /* Кому подойдёт, а кому нет */
 .fit {
-  --arc: clamp(14px, 4.4vw, 64px);
+  --arc: clamp(14px, 5.6vw, 80px);
 
   display: grid;
   gap: 48px calc(var(--arc) + clamp(20px, 2.6vw, 40px));
@@ -1586,7 +1594,9 @@ main {
 
     @media (hover: hover) {
       &:hover {
-        box-shadow: inset 0 0 0 3px #fff;
+        box-shadow:
+          inset 0 0 0 3px #fff,
+          var(--arc, 0) 0 0 var(--neon);
       }
     }
   }
@@ -1607,7 +1617,11 @@ main {
   }
 
   li:is(:first-child, :last-child) a {
+    --arc: clamp(12px, 2.4vw, 34px);
+
+    margin-right: var(--arc);
     background: var(--violet);
+    box-shadow: var(--arc) 0 0 var(--neon);
   }
 
   @media (min-width: 1000px) {
@@ -1997,8 +2011,11 @@ main {
       animation-range: cover 0 cover 45svh;
     }
 
+    /* Быстрое начало: плита встаёт под заголовок раньше, чем он показался целиком */
     .dee::before {
       animation-name: from-left;
+      animation-timing-function: cubic-bezier(0, 0.85, 0.2, 1);
+      animation-range-end: cover 35svh;
     }
 
     .bench {
