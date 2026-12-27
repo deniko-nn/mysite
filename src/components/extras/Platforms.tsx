@@ -15,7 +15,7 @@ export default function Platforms() {
         <thead>
           <tr>
             <th scope="col">Платформа</th>
-            <th scope="col">Когда берём</th>
+            <th scope="col">Когда подходит</th>
             <th scope="col">Что учесть</th>
           </tr>
         </thead>
@@ -23,7 +23,7 @@ export default function Platforms() {
           {platforms.map(([name, when, limit]) => (
             <tr key={name}>
               <th scope="row">{name}</th>
-              <td data-label="Когда берём">{typo(when)}</td>
+              <td data-label="Когда подходит">{typo(when)}</td>
               <td data-label="Что учесть">{typo(limit)}</td>
             </tr>
           ))}

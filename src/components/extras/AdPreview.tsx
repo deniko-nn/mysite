@@ -33,7 +33,7 @@ function Limit({ used, max }: { used: number; max: number }) {
 export default function AdPreview({ network }: { network: keyof typeof networks }) {
   const { heading, note, count, ...max } = networks[network];
   const [title, setTitle] = useState('Ремонт квартир под ключ');
-  const [text, setText] = useState('Смета за день, договор, свои бригады. Приедем на замер.');
+  const [text, setText] = useState('Смета за день, договор, свои бригады. Замер бесплатно.');
 
   return (
     <section className="wrap block split">

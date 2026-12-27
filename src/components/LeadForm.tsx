@@ -1,7 +1,7 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { services } from '@/services';
 import { telegramLink, typo, whatsappLink } from '@/site';
 import Stepper, { Step } from './react-bits/Stepper';
@@ -26,11 +26,17 @@ const look = {
 
 type Preset = { needs?: string[]; details?: string };
 
-function Fields({ needs: presetNeeds = [], details: presetDetails = '' }: Preset) {
+// Услуга, выбранная на одной странице, остаётся отмеченной в формах на остальных
+let chosen: string[] = [];
+
+function Fields({ needs: presetNeeds = chosen, details: presetDetails = '' }: Preset) {
   const [needs, setNeeds] = useState(presetNeeds);
   const [details, setDetails] = useState(presetDetails);
   const [address, setAddress] = useState('');
   const [name, setName] = useState('');
+  useEffect(() => {
+    chosen = needs;
+  }, [needs]);
 
   const message = [
     name.trim() ? `Здравствуйте! Меня зовут ${name.trim()}.` : 'Здравствуйте!',
@@ -55,7 +61,7 @@ function Fields({ needs: presetNeeds = [], details: presetDetails = '' }: Preset
       completedContent={
         <div className="lead-form__step">
           <p>
-            <b>{typo('Заявка ждёт в WhatsApp.')}</b> {typo('Нажмите там «Отправить»: без этого мы её не получим.')}
+            <b>{typo('Заявка ждёт в WhatsApp.')}</b> {typo('Нажмите там «Отправить»: без этого я её не получу.')}
           </p>
           <p className="buttons">
             <a className="button" href={whatsappLink(message)} target="_blank" rel="noopener">
@@ -108,7 +114,7 @@ function Fields({ needs: presetNeeds = [], details: presetDetails = '' }: Preset
       </Step>
       <Step title="Проверка">
         <div className="lead-form__step">
-          <p>Такое сообщение мы получим:</p>
+          <p>Такое сообщение я получу:</p>
           <blockquote>{message}</blockquote>
           <p>
             {typo('В WhatsApp текст уже будет в чате, останется отправить. Удобнее Telegram?')}{' '}
