@@ -206,35 +206,6 @@ h3 {
   overflow: visible;
 }
 
-/* При наведении орбита вычерчивается заново, в конце пути загорается звезда */
-@media (prefers-reduced-motion: no-preference) {
-  :is(a, .logo):hover {
-    .logo__orbit {
-      animation: orbit 0.9s cubic-bezier(0.3, 0, 0.2, 1);
-    }
-
-    .logo__star {
-      transform-origin: center;
-      transform-box: fill-box;
-      animation: star 0.9s ease-out;
-    }
-  }
-}
-
-@keyframes orbit {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-}
-
-@keyframes star {
-  0%,
-  60% {
-    rotate: -90deg;
-    scale: 0;
-  }
-}
-
 .start details[open] h3::after {
   display: inline-block;
   width: 0.13em;
@@ -981,6 +952,23 @@ h3 {
     padding-left: 18px;
   }
 
+  /* На телефоне длинная надпись не помещается рядом с «Назад» и уходит на свою строку */
+  @media (max-width: 479px) {
+    .stepper__footer {
+      flex-wrap: wrap;
+    }
+
+    .stepper__button {
+      flex-grow: 1;
+      justify-content: center;
+      padding-inline: 18px;
+    }
+
+    .stepper__button--back[data-hidden] {
+      display: none;
+    }
+  }
+
   :is(.stepper__button, .stepper__segment):focus-visible {
     outline: 3px solid var(--neon);
   }
@@ -1127,12 +1115,13 @@ h3 {
     gap: clamp(20px, 3vw, 40px);
   }
 
-  h2 {
-    align-self: end;
-  }
-
   @media (min-width: 860px) {
     grid-template-columns: 1fr 1fr;
+
+    /* Оба заголовка занимают одну строку и стоят на одном уровне */
+    h2 {
+      font-size: min(4vw, 3.6rem);
+    }
   }
 
   li {
