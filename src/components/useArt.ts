@@ -14,7 +14,7 @@ const hasGpu = () => {
 let art: 'live' | 'still' | undefined;
 const watchers = new Set<() => void>();
 
-const choose = (next: 'live' | 'still') => {
+export const choose = (next: 'live' | 'still') => {
   art = next;
   watchers.forEach(update => update());
 };

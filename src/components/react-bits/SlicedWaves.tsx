@@ -3,6 +3,7 @@
 import { useEffect, useRef, type HTMLAttributes } from 'react';
 
 import './SlicedWaves.css';
+import { tooSoon } from './tooSoon';
 
 export interface SlicedWavesProps extends HTMLAttributes<HTMLDivElement> {
   color1?: string;
@@ -573,6 +574,10 @@ const SlicedWaves = ({
 
     const frame = (now: number) => {
       raf = 0;
+      if (tooSoon(now, last)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       if (!alive || !visible || document.hidden) return;
       const s = settingsRef.current;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;

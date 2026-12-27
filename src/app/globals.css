@@ -387,11 +387,17 @@ main {
   }
 }
 
-/* Свет гаснет до нижнего края, иначе под панелью видна обрезанная полоса */
+/* Свет гаснет до нижнего края, иначе под панелью видна обрезанная полоса. Гасит накладка: маску видеокарта считала бы в каждом кадре */
 .hero__art {
   position: absolute;
   inset: 0;
-  mask-image: linear-gradient(to top, transparent 24px, #000 40%);
+
+  &::after {
+    position: absolute;
+    inset: 60% 0 0;
+    background: linear-gradient(to top, var(--bg) 24px, transparent);
+    content: '';
+  }
 }
 
 /* Луч для устройств без видеокарты */

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes } from 'react';
 import './LetterGlitch.css';
+import { tooSoon } from './tooSoon';
 
 export type ClickEffect = 'tear' | 'burst' | 'none';
 
@@ -802,6 +803,10 @@ const LetterGlitch = ({
 
     const frame = (now: number) => {
       raf = 0;
+      if (tooSoon(now, last)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       if (resizePending) {
         resizePending = false;
         applyResize();
