@@ -14,9 +14,10 @@ export default function SmoothScroll() {
     let gone = false;
 
     // Щелчок по адресу, который уже открыт, Next пропускает, а следующую страницу после него открывает не сверху.
-    // Поэтому такой щелчок до него не доходит: прокручиваем сами, к разделу или наверх
+    // Поэтому такой щелчок до него не доходит: прокручиваем сами, к разделу или наверх.
+    // «К содержанию» переносит ещё и фокус, её выполняет браузер
     const jump = (event: MouseEvent) => {
-      const link = (event.target as Element).closest('a');
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a:not(.skip)');
       if (link?.origin !== location.origin || link.pathname !== location.pathname || link.hash !== location.hash)
         return;
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
