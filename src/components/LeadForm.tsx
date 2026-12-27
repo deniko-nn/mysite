@@ -12,18 +12,16 @@ const choices = [...services.map(({ name }) => name), 'Не знаю, посов
 
 // Серая тема компонента в цветах сайта
 const look = {
-  '--stepper-frame': 'transparent',
-  '--stepper-frame-edge': '#5A3DFF',
-  '--stepper-frame-highlight': 'transparent',
-  '--stepper-frame-shadow': 'none',
-  '--stepper-tile': '#5A3DFF',
+  '--stepper-tile': 'transparent',
   '--stepper-tile-edge': 'transparent',
   '--stepper-tile-highlight': 'transparent',
   '--stepper-tile-shadow': 'none',
   '--stepper-well': 'transparent',
   '--stepper-ink': '#fff',
   '--stepper-muted': '#fff',
-  '--stepper-faint': '#fff'
+  '--stepper-faint': '#fff',
+  '--stepper-solid': 'var(--fill)',
+  '--stepper-solid-ink': '#fff'
 } as React.CSSProperties;
 
 const DETAILS_LIMIT = 2000;
@@ -123,7 +121,7 @@ function Fields({ needs: presetNeeds = chosen, details: presetDetails = '' }: Pr
       className="lead-form"
       width="100%"
       radius={0}
-      accentColor="#5A3DFF"
+      frame={false}
       style={look}
       linear
       data-strict={strict || undefined}
