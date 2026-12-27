@@ -27,7 +27,7 @@ export default function Footer() {
               <Link href="/uslugi/">Все услуги</Link>
             </li>
             <li>
-              <Link href="/#kak-rabotaem">Как работаем</Link>
+              <Link href="/#kak-ya-rabotayu">Как я работаю</Link>
             </li>
             <li>
               <Link href="/kontakty/">Контакты</Link>
