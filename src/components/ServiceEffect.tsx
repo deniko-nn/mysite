@@ -86,7 +86,15 @@ export default function ServiceEffect({ slug }: { slug: string }) {
   return (
     <div className="service-hero__art" aria-hidden="true">
       {art === 'live' && <Suspense>{effects[slug]}</Suspense>}
-      {art === 'still' && <img src={stills[slug].src} width={864} height={900} alt="" />}
+      {art === 'still' && (
+        <img
+          src={stills[slug].src}
+          width={720}
+          height={750}
+          alt=""
+          onLoad={event => event.currentTarget.classList.add('ready')}
+        />
+      )}
     </div>
   );
 }

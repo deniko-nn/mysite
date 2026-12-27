@@ -1074,6 +1074,11 @@ h3 {
     object-fit: cover;
   }
 
+  /* Картинка проявляется, только когда загрузилась целиком */
+  img:not(.ready) {
+    animation-play-state: paused;
+  }
+
   /* Под текстом фон не светлее #5A3DFF, поэтому белые буквы читаются поверх любого кадра */
   &::after {
     position: absolute;
