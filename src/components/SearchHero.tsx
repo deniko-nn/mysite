@@ -61,7 +61,14 @@ export default function SearchHero() {
       </div>
       <div className="wrap">
         <div className="search" ref={panel}>
-          <Form action="/kontakty/" className="search__form">
+          <Form
+            action="/kontakty/"
+            className="search__form"
+            onSubmit={event => {
+              // Своего запроса нет: в заявку идёт тот, что сейчас в бегущей строке
+              if (!typed.trim()) event.currentTarget.q.value = samples[sample];
+            }}
+          >
             <label htmlFor="q">{typo('По какому запросу вас должны находить?')}</label>
             <div className="search__line">
               <input

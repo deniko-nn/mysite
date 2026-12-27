@@ -3,10 +3,13 @@ import { test } from 'node:test';
 import worker from './telegram.mjs';
 
 const env = { BOT_TOKEN: '1:test', CHAT_ID: '42' };
-const post = async (t, body, telegram = 200) => {
+const post = async (t, body, telegram = 200, { headers, ...bindings } = {}) => {
   const { mock } = t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status: telegram }));
   t.mock.method(console, 'error', () => {});
-  const answer = await worker.fetch(new Request('https://worker.test', { method: 'POST', body }), env);
+  const answer = await worker.fetch(new Request('https://worker.test', { method: 'POST', body, headers }), {
+    ...env,
+    ...bindings
+  });
   return [answer, mock.calls];
 };
 
@@ -31,6 +34,14 @@ test('сайт узнаёт, что Telegram отказал', async t => {
 test('пустая заявка в чат не уходит', async t => {
   const [answer, calls] = await post(t, ' \n ');
   assert.deepEqual([answer.status, calls.length], [400, 0]);
+});
+
+test('спам и огромные сообщения в чат не уходят', async t => {
+  const LIMIT = { limit: async () => ({ success: false }) };
+  const [spam, spamCalls] = await post(t, 'Спам', 200, { LIMIT });
+  assert.deepEqual([spam.status, spamCalls.length], [429, 0]);
+  const [huge, hugeCalls] = await post(t, 'я', 200, { headers: { 'Content-Length': '30000' } });
+  assert.deepEqual([huge.status, hugeCalls.length], [413, 0]);
 });
 
 test('адрес в браузере ведёт по настройке', async t => {

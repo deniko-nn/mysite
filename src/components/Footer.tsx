@@ -54,6 +54,8 @@ export default function Footer() {
       </div>
       <p className="wrap footer__legal">
         © {new Date().getFullYear()} {site.name}
+        <Link href="/politika-konfidentsialnosti/">Политика конфиденциальности</Link>
+        <Link href="/soglasie-na-obrabotku-dannyh/">Согласие на обработку данных</Link>
       </p>
     </footer>
   );

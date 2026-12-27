@@ -866,7 +866,7 @@ h3 {
     cursor: pointer;
   }
 
-  span {
+  input + span {
     display: flex;
     align-items: center;
     min-height: 48px;
@@ -972,24 +972,106 @@ h3 {
   :is(.stepper__button, .stepper__segment):focus-visible {
     outline: 3px solid var(--neon);
   }
-
-  blockquote {
-    max-width: 30em;
-    padding: 18px 24px;
-    border-radius: 28px 28px 28px 0;
-    background: var(--violet);
-    white-space: pre-line;
-    overflow-wrap: anywhere;
-  }
 }
 
 .lead-form__step:not(.chips) > * + * {
   margin-top: 20px;
 }
 
+.lead-form__error {
+  display: none;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 8px 16px;
+  border-radius: 4px 20px 20px;
+  background: var(--violet);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.lead-form[data-strict] {
+  :is(.field, .chips, .consent):has(:invalid) .lead-form__error {
+    display: block;
+  }
+
+  .field :invalid {
+    border-style: dashed;
+  }
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  cursor: pointer;
+
+  input {
+    display: grid;
+    place-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    border: 2px solid #fff;
+    border-radius: 9px;
+    appearance: none;
+    cursor: pointer;
+
+    &:checked {
+      border-color: var(--violet);
+      background: var(--violet);
+
+      &::before {
+        width: 9px;
+        height: 16px;
+        margin-top: -4px;
+        border: solid var(--neon);
+        border-width: 0 3px 3px 0;
+        content: '';
+        rotate: 42deg;
+      }
+    }
+  }
+}
+
 .contacts {
   font-size: 1.375rem;
   line-height: 1.7;
+}
+
+/* Политика и согласие */
+.legal {
+  padding-bottom: var(--air);
+
+  /* «Конфиденциальности» помещается в строку и на узком телефоне */
+  h1 {
+    font-size: clamp(1.5rem, 8vw, 5rem);
+  }
+
+  > .lead {
+    margin-bottom: clamp(40px, 6vw, 88px);
+  }
+
+  section {
+    display: grid;
+    gap: 12px 32px;
+    padding-block: 28px;
+    border-top: 1px solid var(--violet);
+
+    @media (min-width: 860px) {
+      grid-template-columns: 1fr 2fr;
+    }
+
+    p {
+      max-width: 42em;
+      white-space: pre-line;
+    }
+  }
+
+  h2 {
+    font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+    letter-spacing: -0.03em;
+  }
 }
 
 /* Страницы услуг */
@@ -1302,5 +1384,8 @@ h3 {
 }
 
 .footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
   padding-block: 8px 28px;
 }

@@ -5,7 +5,12 @@ import { abs } from '@/site';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['/', '/uslugi/', ...services.map(({ slug }) => servicePath(slug)), '/kontakty/'].map(path => ({
-    url: abs(path)
-  }));
+  return [
+    '/',
+    '/uslugi/',
+    ...services.map(({ slug }) => servicePath(slug)),
+    '/kontakty/',
+    '/politika-konfidentsialnosti/',
+    '/soglasie-na-obrabotku-dannyh/'
+  ].map(path => ({ url: abs(path) }));
 }
