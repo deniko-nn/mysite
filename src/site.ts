@@ -11,7 +11,7 @@ export const site = {
   // Обработчик заявок в Cloudflare, его код лежит в worker/telegram.mjs
   leadUrl: 'https://denvorko-zayavki.astanavden.workers.dev',
   // Кто отвечает за данные посетителей. Для политики и согласия закон требует ФИО или название ИП и ИИН (БИН)
-  owner: 'Denvorko',
+  owner: 'Вороненко Денис Игоревич',
   // Коды подтверждения из Google Search Console и Яндекс Вебмастера
   googleVerification: '',
   yandexVerification: ''
